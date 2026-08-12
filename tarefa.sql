@@ -20,13 +20,11 @@ INNER JOIN Album al
 ON ar.ArtistId = al.ArtistId
 
 --Selecione todas as músicas que pertencem ao álbum “Let There Be Rock”.
-SELECT *
-FROM Album
-WHERE Title like '%there be rock'
-
-SELECT *
-FROM Track
-WHERE AlbumId = 1
+SELECT a.Title as 'Titulo do Álbum', t.Name as 'Nome da música'
+FROM Track t
+INNER JOIN Album a
+ON t.AlbumId = a.AlbumId
+WHERE a.Title = 'Let There Be Rock'
 
 --Liste os clientes que moram no Brasil.
 SELECT *
@@ -34,12 +32,12 @@ FROM Customer
 WHERE Country like 'Bra_il'
 
 --Exiba o total de músicas por gênero, ordenando do maior para o menor.
-SELECT g.Name, COUNT () as 'Musicas por genero'
+SELECT g.Name, COUNT (*) as 'Musicas por genero'
 FROM Track t
 INNER JOIN Genre g 
 ON t.GenreId = g.GenreId 
 GROUP BY t.GenreId
-ORDER BY COUNT() DESC
+ORDER BY COUNT(*) DESC
 
 --Selecione todas as músicas que possuem a palavra “Love” no nome.
 SELECT * 
